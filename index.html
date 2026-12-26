@@ -30,11 +30,11 @@
     --ink: #453522;
     --muted: #9a8768;
     --line: #d8c4a0;
-    --gav: #e8562a;
-    --gin: #1f9e8f;
     --shadow: rgba(69, 53, 34, .22);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  button { appearance: none; font: inherit; font-weight: 700; cursor: pointer; }
   html, body {
     margin: 0;
     padding: 0;
@@ -75,7 +75,6 @@
 
   .bannerrow { position: relative; }
   .gear {
-    appearance: none;
     position: absolute;
     right: 0;
     top: -4px;
@@ -89,25 +88,22 @@
     border: 3px dashed var(--line);
     border-radius: 50%;
     color: var(--muted);
-    cursor: pointer;
   }
   .gear svg { width: 18px; height: 18px; }
   .gear:active { transform: scale(.92); }
 
   .scoreboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .scoreboard > .pcard { min-width: 0; }
   .scoreboard.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .scoreboard.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .pcard {
     position: relative;
     background: var(--paper);
-    border: 3px solid var(--line);
+    border: 3px solid var(--pc);
     border-radius: 20px;
     padding: 6px 8px 8px;
     text-align: center;
     box-shadow: 3px 4px 0 var(--shadow);
   }
-  .pcard { border-color: var(--pc); }
   .pcard.pl0, .pcard.pl2 { transform: rotate(-1.1deg); }
   .pcard.pl1, .pcard.pl3 { transform: rotate(1.1deg); }
   .pmug { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
@@ -176,23 +172,18 @@
   .ptag.pl1, .ptag.pl3 { transform: rotate(2deg); }
   .chips { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; flex: 1 1 auto; }
   .chip {
-    appearance: none;
     border: 3px solid var(--line);
     background: #fffaee;
     color: var(--muted);
-    font: inherit;
-    font-weight: 700;
     font-size: 17px;
     padding: 11px 4px;
     border-radius: 16px;
     text-transform: lowercase;
-    cursor: pointer;
     transition: transform .08s ease;
     user-select: none;
   }
   .chip:active { transform: scale(.94) rotate(-2deg); }
-  .chip.on { color: #fffdf5; animation: pop .3s ease; }
-  .chip.on { background: var(--pc); border-color: var(--pd); }
+  .chip.on { color: #fffdf5; background: var(--pc); border-color: var(--pd); animation: pop .3s ease; }
   .chip.on.pl0, .chip.on.pl2 { transform: rotate(-2deg); }
   .chip.on.pl1, .chip.on.pl3 { transform: rotate(2deg); }
 
@@ -209,7 +200,6 @@
     100% { transform: scale(1) rotate(-2deg); }
   }
 
-  .winbar[hidden] { display: none; }
   .winbar {
     position: absolute;
     inset: 0;
@@ -231,18 +221,14 @@
   .wintext { font-size: 21px; font-weight: 700; }
   .winsub { font-size: 13px; color: var(--muted); }
   .winbtn {
-    appearance: none;
     border: 3px solid rgba(69,53,34,.25);
     border-radius: 16px;
     padding: 12px 28px;
-    font: inherit;
-    font-weight: 700;
+    background: var(--pc);
     font-size: 18px;
-    cursor: pointer;
     color: #fffdf5;
     box-shadow: 2px 3px 0 var(--shadow);
   }
-  .winbtn { background: var(--pc); }
   .winbtn:active { transform: translate(2px, 3px); box-shadow: none; }
 
   .ptotal.bump { animation: bump .55s ease; }
@@ -297,34 +283,25 @@
 
   .footer { margin-top: 14px; text-align: center; }
   .undo {
-    appearance: none;
     display: block;
     width: 100%;
     background: var(--paper);
     border: 3px solid var(--line);
     color: var(--ink);
-    font: inherit;
     font-size: 15px;
-    font-weight: 700;
     padding: 11px 16px;
     border-radius: 16px;
     margin-bottom: 10px;
-    cursor: pointer;
     box-shadow: 2px 3px 0 var(--shadow);
   }
-  .undo[hidden] { display: none; }
   .undo:active { transform: translate(2px, 3px); box-shadow: none; }
   .reset {
-    appearance: none;
     background: var(--paper);
     border: 3px dashed var(--line);
     color: var(--muted);
-    font: inherit;
     font-size: 15px;
-    font-weight: 700;
     padding: 10px 22px;
     border-radius: 16px;
-    cursor: pointer;
   }
   .reset.arm { border-color: #d1462b; color: #d1462b; border-style: solid; }
   .hint { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
@@ -342,7 +319,6 @@
     justify-content: center;
     padding: 16px;
   }
-  .modal[hidden] { display: none; }
   .sheet {
     width: 100%;
     max-width: 400px;
@@ -375,7 +351,6 @@
   }
   .inp:focus { border-color: var(--pc); }
   .xbtn {
-    appearance: none;
     flex: 0 0 auto;
     min-width: 40px;
     height: 40px;
@@ -384,19 +359,14 @@
     background: #fffaee;
     border-radius: 12px;
     color: var(--muted);
-    font: inherit;
     font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .xbtn svg { width: 16px; height: 16px; }
   .xbtn.arm { border-color: #d1462b; color: #d1462b; padding: 0 10px; }
   .xs { flex: 0 0 40px; }
   .addp {
-    appearance: none;
     display: block;
     width: 100%;
     margin: 4px 0 10px;
@@ -405,14 +375,9 @@
     border: 3px dashed var(--line);
     border-radius: 14px;
     color: var(--muted);
-    font: inherit;
     font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
   }
-  .addp[hidden] { display: none; }
   .donebtn {
-    appearance: none;
     display: block;
     width: 100%;
     padding: 12px;
@@ -420,10 +385,7 @@
     color: #fffdf5;
     border: 3px solid rgba(69,53,34,.25);
     border-radius: 14px;
-    font: inherit;
     font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
     box-shadow: 2px 3px 0 var(--shadow);
   }
   .donebtn:active { transform: translate(2px, 3px); box-shadow: none; }
@@ -523,19 +485,11 @@
   var lastScore = null;
 
   function zeros(n) {
-    var a = [];
-    for (var i = 0; i < n; i++) a.push(0);
-    return a;
+    return Array(n).fill(0);
   }
 
   function blankClaims(np) {
-    var rows = [];
-    for (var i = 0; i < np; i++) rows.push([false, false, false]);
-    return rows;
-  }
-
-  function copyClaims(claims) {
-    return claims.map(function (row) { return row.slice(); });
+    return Array.from({ length: np }, function () { return [false, false, false]; });
   }
 
   function nameOf(i) {
@@ -678,7 +632,7 @@
     var pi = g.pending;
 
     // Snapshot just this game so undo cannot clobber progress made elsewhere.
-    lastScore = { gi: gi, pi: pi, claims: copyClaims(g.claims) };
+    lastScore = { gi: gi, pi: pi, claims: g.claims };
 
     g.wins[pi] += 1;
     totals[pi] += 1;
@@ -696,7 +650,7 @@
     g.wins[snap.pi] -= 1;
     totals[snap.pi] -= 1;
     // Board goes back to all three claimed, but unlocked, so the bad call can be tapped off.
-    g.claims = copyClaims(snap.claims);
+    g.claims = snap.claims;
     g.pending = null;
     lastScore = null;
     render();
@@ -704,8 +658,6 @@
   }
 
   function celebrate(gi, pi) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
     var total = totalEls[pi];
     total.classList.remove('bump');
     void total.offsetWidth;
@@ -714,15 +666,12 @@
     var card = ui[gi].card;
     var goat = goatSvg('gallop');
     card.appendChild(goat);
-    setTimeout(function () {
-      if (goat.parentNode) goat.parentNode.removeChild(goat);
-    }, 1000);
+    setTimeout(function () { goat.remove(); }, 1000);
   }
 
   var CONFETTI_COLOURS = ['#e8562a', '#1f9e8f', '#e8b42a', '#8a5cc2', '#7bc47f'];
 
   function confetti(bar) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var layer = document.createElement('div');
     layer.className = 'confetti';
     for (var i = 0; i < 16; i++) {
@@ -737,9 +686,7 @@
       layer.appendChild(bit);
     }
     bar.appendChild(layer);
-    setTimeout(function () {
-      if (layer.parentNode) layer.parentNode.removeChild(layer);
-    }, 1200);
+    setTimeout(function () { layer.remove(); }, 1200);
   }
 
   function render() {
@@ -807,7 +754,8 @@
         v: STORE_VERSION,
         sig: GAMES_SIG,
         at: now,
-        names: names,
+        // Never store a blank: load() rejects the whole save if a name is empty.
+        names: names.map(function (_, i) { return nameOf(i); }),
         totals: totals,
         state: state,
         lastScore: lastScore
@@ -896,19 +844,6 @@
     removeArmed = false;
   }
 
-  function crossSvg() {
-    var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 16 16');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2.6');
-    svg.setAttribute('stroke-linecap', 'round');
-    var path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', 'M3 3l10 10M13 3L3 13');
-    svg.appendChild(path);
-    return svg;
-  }
-
   function renderPlist() {
     var np = names.length;
     plist.innerHTML = '';
@@ -947,7 +882,7 @@
           x.textContent = 'Delete?';
           x.setAttribute('aria-label', 'Tap again to remove ' + nameOf(i) + ' and delete their scores');
         } else {
-          x.appendChild(crossSvg());
+          x.textContent = 'X';
           x.setAttribute('aria-label', 'Remove ' + nameOf(i));
         }
         x.addEventListener('click', function () {
@@ -1024,8 +959,6 @@
     }
     modal.hidden = true;
     document.body.classList.remove('noscroll');
-    render();
-    save();
     gearBtn.focus();
   }
 
