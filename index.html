@@ -494,7 +494,8 @@
     { words: ['rode', 'toed', 'hoed'] },
     { words: ['block', 'cock', 'stock'] },
     { words: ['steed', 'feed', 'mead'] },
-    { words: ['flag', 'wag', 'stag'] }
+    { words: ['flag', 'wag', 'nag'] },
+    { words: ['black', 'rack', 'stack'] }
   ];
 
   var MIN_PLAYERS = 2;
@@ -790,8 +791,6 @@
   var STORE_KEY = 'goatwatch';
   var STORE_VERSION = 2;
   var GAMES_SIG = GAMES.map(function (g) { return g.words.join(','); }).join('|');
-  // Saves from before player editing existed: two fixed players, names in the signature.
-  var LEGACY_SIG = GAMES_SIG + '::GAV,GIN';
   var savedEl = document.getElementById('saved');
   var canStore = true;
 
@@ -857,15 +856,9 @@
     try { d = JSON.parse(raw); } catch (e) { return false; }
     if (!d) return false;
 
-    var nm;
-    if (d.v === STORE_VERSION && d.sig === GAMES_SIG) {
-      nm = d.names;
-      if (!Array.isArray(nm) || nm.length < MIN_PLAYERS || nm.length > MAX_PLAYERS || !nm.every(validName)) return false;
-    } else if (d.v === 1 && d.sig === LEGACY_SIG) {
-      nm = DEFAULT_NAMES.slice(0, 2);
-    } else {
-      return false;
-    }
+    if (d.v !== STORE_VERSION || d.sig !== GAMES_SIG) return false;
+    var nm = d.names;
+    if (!Array.isArray(nm) || nm.length < MIN_PLAYERS || nm.length > MAX_PLAYERS || !nm.every(validName)) return false;
     var np = nm.length;
 
     if (!Array.isArray(d.totals) || d.totals.length !== np) return false;

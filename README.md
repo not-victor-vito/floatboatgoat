@@ -1,6 +1,6 @@
 # Float Boat Goat Scorer
 
-A single-page scorer for the five-game extended version of Float Boat Goat. No build step, no dependencies, no backend. Everything lives in `index.html`.
+A single-page scorer for the six-game extended version of Float Boat Goat. No build step, no dependencies, no backend. Everything lives in `index.html`.
 
 ## The games
 
@@ -10,9 +10,10 @@ A single-page scorer for the five-game extended version of Float Boat Goat. No b
 | 2 | rode / toed / hoed |
 | 3 | block / cock / stock |
 | 4 | steed / feed / mead |
-| 5 | flag / wag / stag |
+| 5 | flag / wag / nag |
+| 6 | black / rack / stack |
 
-All five run concurrently and independently.
+All six run concurrently and independently.
 
 ## How to use it
 
@@ -20,7 +21,7 @@ All five run concurrently and independently.
 2. When someone calls a word, tap that word on their row. It fills with their colour.
 3. Tapped the wrong one? Tap it again to un-claim it. There is no undo history, the toggle is the undo.
 4. When a player has all three words in a game, that card is covered by a "wins the round" panel. Tap **Score it** to confirm.
-5. Confirming adds 1 to that player's overall total and 1 to their tally for that game, then clears only that game's board. The other four games keep their progress untouched.
+5. Confirming adds 1 to that player's overall total and 1 to their tally for that game, then clears only that game's board. The other five games keep their progress untouched.
 6. **Undo** appears at the bottom straight after a round is scored, labelled with who scored and on which game. Tapping it takes the point back off the board and off the totals, and returns that game to all three words claimed but unlocked, so you can tap the wrong one off and carry on. It only ever undoes the most recent scored round, and it disappears once used, once another round is scored, or on a full reset. Progress you made in other games in the meantime is untouched.
 7. **Reset all scores** at the bottom needs two taps. The first tap arms it and turns it red, the second wipes all scores and boards. It disarms itself after four seconds if you do not follow through. Player names and the player count are kept.
 
@@ -34,7 +35,7 @@ While a win is waiting to be confirmed, that game's buttons are locked so a bump
 
 ### Scoring display
 
-- The two big numbers at the top are total rounds won across all five games. The header stays stuck to the top of the screen as you scroll.
+- The two big numbers at the top are total rounds won across all six games. The header stays stuck to the top of the screen as you scroll.
 - The small orange-blue pair on each game card is that game's own record, player 1 first.
 
 ## Players
@@ -70,8 +71,6 @@ Two phones means two separate scoreboards that do not talk to each other. Persis
 Names, scores and boards are saved together in one blob, so they can never disagree about how many players there are. It carries a version number and a signature of the word lists. If you edit `GAMES`, the signature stops matching and the old save is discarded rather than restored into a layout it no longer fits.
 
 Everything in a save is checked on load: player count between two and four, names that are non-empty strings of six characters or fewer, and score and claim arrays that match the player count. Anything that fails is rejected and the page starts fresh, so a bad save can never leave you with a broken board. Names are always inserted as text, never as HTML.
-
-Saves made by the earlier two-player version are recognised and carried over, so upgrading mid-trip does not lose the scores.
 
 ## Hosting it on GitHub Pages
 
@@ -111,7 +110,7 @@ A few deliberate choices, in case you come back to this later:
 - Element references are cached during build, so nothing calls `getElementById` in a loop.
 - Undo stores a snapshot of the scored game only, not the whole board, so undoing cannot roll back claims made in other games afterwards.
 
-None of this matters at this scale, five games and 30 buttons. It just keeps the file easy to follow.
+None of this matters at this scale, six games and 36 word buttons with two players. It just keeps the file easy to follow.
 
 ## Changing the defaults
 
